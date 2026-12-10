@@ -13,7 +13,8 @@ class BuilderTest extends BaseTestCase
     public function testReturnsCorrectBlueprint()
     {
         $connection = Mockery::mock(MysqlConnection::class);
-        $connection->shouldReceive('getSchemaGrammar')->once()->andReturn(null);
+        $connection->shouldReceive('getSchemaGrammar')->atLeast()->once()
+            ->andReturn(Mockery::mock(\Illuminate\Database\Schema\Grammars\Grammar::class));
 
         $mock = Mockery::mock(Builder::class, [$connection]);
         $mock->makePartial()->shouldAllowMockingProtectedMethods();

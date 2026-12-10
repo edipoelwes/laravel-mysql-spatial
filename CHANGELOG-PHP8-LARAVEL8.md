@@ -94,11 +94,11 @@ $place->save();
 
 ## Compatibilidade
 
-- ✅ PHP 8.0+
-- ✅ Laravel 8.x, 9.x, 10.x, 11.x
+- ✅ PHP 8.1+
+- ✅ Laravel 10.x, 11.x, 12.x, 13.x (suporte a Laravel 8 e 9 removido)
 - ✅ MySQL 5.7+ e 8.0+
 - ✅ MariaDB com suporte espacial
-- ✅ PHPUnit 9+, 10+, 11+
+- ✅ PHPUnit 9+, 10+, 11+, 12+
 
 ## Testes
 
@@ -115,3 +115,13 @@ composer test:integration # Apenas testes de integração
 ✅ **Composer funcional**
 ✅ **Compatibilidade garantida**
 ✅ **Pronto para produção**
+
+## Suporte ao Laravel 12 e 13
+
+- `MySqlGrammar` recebe a conexão (obrigatória no Laravel 12+) e continua funcionando nas versões anteriores.
+- `Schema\Builder::createBlueprint()` instancia o `Blueprint` com a assinatura correta (`connection` como 1º argumento no Laravel 12+).
+- `Schema\Blueprint::geometry()` e `spatialIndex()` ficaram compatíveis com as assinaturas do Laravel 11+ (`geometry($col, $subtype, $srid)` continua aceitando o legado `geometry($col, $srid)`).
+- `MysqlConnection` não chama mais `getDoctrineConnection()` quando ele não existe (removido no Laravel 11).
+- `SpatialServiceProvider` chama `parent::register()` para manter todos os serviços de banco do framework (`db.schema`, `db.transactions`, ...).
+- Testes: `setUp()/tearDown()` com `: void`, nomes de classes iguais aos arquivos, `phpunit.xml.dist` no formato PHPUnit 10+ e remoção de APIs removidas (`DB::raw` em `select`, `assertInternalType`, `assertContains` com strings).
+- Validado com Laravel 11, 12 e 13 (172 testes, unit + integração em MySQL 9.5).

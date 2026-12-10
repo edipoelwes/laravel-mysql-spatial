@@ -13,7 +13,8 @@ class MysqlConnection extends IlluminateMySqlConnection
     {
         parent::__construct($pdo, $database, $tablePrefix, $config);
 
-        if (class_exists(DoctrineType::class)) {
+        // Laravel 11+ no longer ships Doctrine DBAL integration (getDoctrineConnection was removed).
+        if (class_exists(DoctrineType::class) && method_exists($this, 'getDoctrineConnection')) {
             // Prevent geometry type fields from throwing a 'type not found' error when changing them
             $geometries = [
                 'geometry',
@@ -40,7 +41,11 @@ class MysqlConnection extends IlluminateMySqlConnection
      */
     protected function getDefaultSchemaGrammar()
     {
-        return $this->withTablePrefix(new MySqlGrammar());
+        $grammar = new MySqlGrammar($this);
+
+        // Laravel 12+ grammars read the table prefix from the connection;
+        // older versions require it to be set on the grammar itself.
+        return method_exists($this, 'withTablePrefix') ? $this->withTablePrefix($grammar) : $grammar;
     }
 
     /**

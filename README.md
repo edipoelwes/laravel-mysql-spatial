@@ -15,8 +15,11 @@ Please check the documentation for your MySQL version. MySQL's Extension for Spa
 - `1.x.x`: MySQL 5.6 (also supports MySQL 5.5 but not all spatial analysis functions)
 - `2.x.x`: MySQL 5.7 and 8.0 (Laravel version < 8.0)
 - `3.x.x`: MySQL 8.0 with SRID support (Laravel version < 8.0)
-- **`4.x.x`: MySQL 8.0 with SRID support (Laravel 8+) [Current branch]**
+- **`4.x.x`: MySQL 8.0 with SRID support (Laravel 10 to 13) [Current branch]**
 - `5.x.x`: MySQL 5.7 and 8.0 (Laravel 8+)
+
+Laravel 12 and 13 require PHP 8.2 and 8.3+ respectively; the package itself requires PHP 8.1+ (Laravel 10+).
+The `mysql` connection driver is the one extended by this package. The `mariadb` driver introduced in Laravel 11 is not overridden, so MariaDB users should keep `'driver' => 'mysql'`.
 
 This package also works with MariaDB. Please refer to the [MySQL/MariaDB Spatial Support Matrix](https://mariadb.com/kb/en/library/mysqlmariadb-spatial-support-matrix/) for compatibility.
 
