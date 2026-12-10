@@ -27,16 +27,16 @@ class SpatialServiceProvider extends DatabaseServiceProvider
      */
     public function register()
     {
-        // The connection factory is used to create the actual connection instances on
-        // the database. We will inject the factory into the manager so that it may
-        // make the connections while they are actually needed and not of before.
+        // Register the framework's database services (db, db.connection, db.schema,
+        // db.transactions, ...) and then swap in our connection factory, so every
+        // service the current Laravel version expects stays available.
+        parent::register();
+
         $this->app->singleton('db.factory', function ($app) {
             return new ConnectionFactory($app);
         });
 
-        // The database manager is used to resolve various connections, since multiple
-        // connections might be managed. It also implements the connection resolver
-        // interface which may be used by other components requiring connections.
+        // Rebuild the manager so it picks up our factory even if it was already resolved.
         $this->app->singleton('db', function ($app) {
             return new DatabaseManager($app, $app['db.factory']);
         });

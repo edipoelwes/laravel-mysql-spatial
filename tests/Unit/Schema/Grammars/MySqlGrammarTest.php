@@ -4,13 +4,14 @@ use EdipoElwes\LaravelMysqlSpatial\MysqlConnection;
 use EdipoElwes\LaravelMysqlSpatial\Schema\Blueprint;
 use EdipoElwes\LaravelMysqlSpatial\Schema\Grammars\MySqlGrammar;
 
-class MySqlGrammarBaseTest extends BaseTestCase
+class MySqlGrammarTest extends BaseTestCase
 {
     public function testAddingGeometry()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->geometry('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` GEOMETRY not null', $statements[0]);
@@ -18,9 +19,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingPoint()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->point('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` POINT not null', $statements[0]);
@@ -28,9 +30,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingLinestring()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->linestring('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` LINESTRING not null', $statements[0]);
@@ -38,9 +41,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingPolygon()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->polygon('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` POLYGON not null', $statements[0]);
@@ -48,9 +52,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultipoint()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multipoint('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTIPOINT not null', $statements[0]);
@@ -58,9 +63,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultiLinestring()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multilinestring('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTILINESTRING not null', $statements[0]);
@@ -68,9 +74,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultiPolygon()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multipolygon('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTIPOLYGON not null', $statements[0]);
@@ -78,9 +85,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingGeometryCollection()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->geometrycollection('foo');
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` GEOMETRYCOLLECTION not null', $statements[0]);
@@ -88,9 +96,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingGeometryWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->geometry('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` GEOMETRY not null srid 4326', $statements[0]);
@@ -98,9 +107,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingPointWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->point('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` POINT not null srid 4326', $statements[0]);
@@ -108,9 +118,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingLinestringWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->linestring('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` LINESTRING not null srid 4326', $statements[0]);
@@ -118,9 +129,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingPolygonWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->polygon('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` POLYGON not null srid 4326', $statements[0]);
@@ -128,9 +140,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultipointWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multipoint('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTIPOINT not null srid 4326', $statements[0]);
@@ -138,9 +151,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultiLinestringWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multilinestring('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTILINESTRING not null srid 4326', $statements[0]);
@@ -148,9 +162,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingMultiPolygonWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->multipolygon('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` MULTIPOLYGON not null srid 4326', $statements[0]);
@@ -158,9 +173,10 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddingGeometryCollectionWithSrid()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->geometrycollection('foo', 4326);
-        $statements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $statements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(1, count($statements));
         $this->assertEquals('alter table `test` add `foo` GEOMETRYCOLLECTION not null srid 4326', $statements[0]);
@@ -168,34 +184,49 @@ class MySqlGrammarBaseTest extends BaseTestCase
 
     public function testAddRemoveSpatialIndex()
     {
-        $blueprint = new Blueprint('test');
+        $connection = $this->getConnection();
+        $blueprint = $this->newBlueprint('test', $connection);
         $blueprint->point('foo');
         $blueprint->spatialIndex('foo');
-        $addStatements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $addStatements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $this->assertEquals(2, count($addStatements));
         $this->assertEquals('alter table `test` add spatial `test_foo_spatial`(`foo`)', $addStatements[1]);
 
         $blueprint->dropSpatialIndex(['foo']);
         $blueprint->dropSpatialIndex('test_foo_spatial');
-        $dropStatements = $blueprint->toSql($this->getConnection(), $this->getGrammar());
+        $dropStatements = $blueprint->toSql($connection, $this->getGrammar($connection));
 
         $expectedSql = 'alter table `test` drop index `test_foo_spatial`';
-        $this->assertEquals(5, count($dropStatements));
-        $this->assertEquals($expectedSql, $dropStatements[3]);
-        $this->assertEquals($expectedSql, $dropStatements[4]);
+        // The statements generated by the first toSql() call may be kept or dropped
+        // depending on the Laravel version, so only the drop commands are asserted.
+        $drops = array_values(array_filter($dropStatements, function ($sql) use ($expectedSql) {
+            return $sql === $expectedSql;
+        }));
+        $this->assertCount(2, $drops);
     }
 
     /**
      * @return Connection
      */
+    protected $grammar;
+
     protected function getConnection()
     {
-        return Mockery::mock(MysqlConnection::class);
+        $connection = Mockery::mock(MysqlConnection::class)->shouldIgnoreMissing();
+        $connection->shouldReceive('getTablePrefix')->andReturn('');
+        $connection->shouldReceive('isMaria')->andReturn(false);
+        $connection->shouldReceive('getSchemaGrammar')->andReturnUsing(function () use ($connection) {
+            return $this->getGrammar($connection);
+        });
+
+        return $connection;
     }
 
-    protected function getGrammar()
+    protected function getGrammar($connection = null)
     {
-        return new MySqlGrammar();
+        $connection = $connection ?: $this->getConnection();
+
+        return $this->grammar ?: $this->grammar = new MySqlGrammar($connection);
     }
 }
